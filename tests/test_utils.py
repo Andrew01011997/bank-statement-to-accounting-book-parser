@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Тести утиліт: суми, дати, форматування CSV."""
+"""Utility tests: amounts, dates, CSV formatting."""
 
 import unittest
 from datetime import datetime
@@ -15,14 +15,14 @@ class AmountTest(unittest.TestCase):
 
     def test_positive_amounts(self):
         self.assertEqual(validators.extract_and_validate_amount('1 200.50'), 1200.5)
-        self.assertEqual(validators.extract_and_validate_amount('2\xa0267,80', decimal_comma=True), 2267.8)
+        self.assertEqual(validators.extract_and_validate_amount('1\xa0234,56', decimal_comma=True), 1234.56)
 
     def test_out_of_bounds(self):
         self.assertIsNone(validators.extract_and_validate_amount('0.00'))
 
     def test_to_float(self):
-        self.assertEqual(validators.to_float('2 728 455.00'), 2728455.0)
-        self.assertEqual(validators.to_float('231\xa0283,90', decimal_comma=True), 231283.9)
+        self.assertEqual(validators.to_float('12 345.67'), 12345.67)
+        self.assertEqual(validators.to_float('12\xa0345,67', decimal_comma=True), 12345.67)
         with self.assertRaises(ValueError):
             validators.to_float('12\n34')
 
@@ -41,8 +41,8 @@ class DateTest(unittest.TestCase):
 
 class CsvRowTest(unittest.TestCase):
     def test_format_csv_row(self):
-        t = Transaction(date=datetime(2026, 8, 5, 7, 15, 1), gross_amount=4000.0, commission=52.0)
-        self.assertEqual(formatters.format_csv_row(t), ['07:15:01', '05.08.2026', '4000,00', '52,00', '3948,00'])
+        t = Transaction(date=datetime(2026, 8, 5, 7, 15, 1), gross_amount=1000.0, commission=13.0)
+        self.assertEqual(formatters.format_csv_row(t), ['07:15:01', '05.08.2026', '1000,00', '13,00', '987,00'])
 
 
 if __name__ == '__main__':
